@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-blue: #0B0E14;
+  --color-neon-pink: #FF00E6;
+  --color-electric-cyan: #00F0FF;
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-midnight-blue text-gray-200 font-rajdhani antialiased selection:bg-neon-pink selection:text-white;
+  }
+}
+
+.glitch-text {
+  position: relative;
+  color: white;
+  text-shadow: 0.05em 0 0 rgba(255, 0, 230, 0.75),
+    -0.025em -0.05em 0 rgba(0, 240, 255, 0.75),
+    0.025em 0.05em 0 rgba(255, 0, 230, 0.75);
+  animation: glitch 500ms infinite;
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 rgba(255, 0, 230, 0.75),
+      -0.05em -0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.025em 0.05em 0 rgba(255, 0, 230, 0.75);
+  }
+  14% {
+    text-shadow: 0.05em 0 0 rgba(255, 0, 230, 0.75),
+      -0.05em -0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.025em 0.05em 0 rgba(255, 0, 230, 0.75);
+  }
+  15% {
+    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 230, 0.75),
+      0.025em 0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.05em -0.05em 0 rgba(255, 0, 230, 0.75);
+  }
+  49% {
+    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 230, 0.75),
+      0.025em 0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.05em -0.05em 0 rgba(255, 0, 230, 0.75);
+  }
+  50% {
+    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 230, 0.75),
+      0.05em 0 0 rgba(0, 240, 255, 0.75), 0 -0.05em 0 rgba(255, 0, 230, 0.75);
+  }
+  99% {
+    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 230, 0.75),
+      0.05em 0 0 rgba(0, 240, 255, 0.75), 0 -0.05em 0 rgba(255, 0, 230, 0.75);
+  }
+  100% {
+    text-shadow: -0.025em 0 0 rgba(255, 0, 230, 0.75),
+      -0.025em -0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.025em -0.05em 0 rgba(255, 0, 230, 0.75);
+  }
+}
+
+.panel-cyber {
+  @apply bg-midnight-blue/40 border border-electric-cyan shadow-[0_0_10px_rgba(0,240,255,0.3)] backdrop-blur-md rounded-xl transition-all duration-300;
+}
+
+.panel-cyber:hover {
+  @apply border-electric-cyan shadow-[0_0_20px_rgba(0,240,255,0.6)];
+}
+
+.progress-bar-glow {
+  box-shadow: 0 0 10px var(--color-neon-pink), 0 0 20px var(--color-neon-pink);
+}
+
+.button-cyber {
+  @apply relative overflow-hidden bg-transparent border border-electric-cyan text-electric-cyan font-bold py-2 px-4 rounded transition-all duration-300 uppercase tracking-wider;
+}
+
+.button-cyber:hover {
+  @apply bg-electric-cyan/10 shadow-[0_0_15px_rgba(0,240,255,0.5)];
+}
+
+.button-cyber:active {
+  @apply scale-95;
+}
+
+.button-cyber::before {
+  content: '';
+  @apply absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-electric-cyan/20 to-transparent transition-all duration-500 transform skew-x-[-20deg];
+}
+
+.button-cyber:hover::before {
+  @apply left-[100%];
+}
