@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import { Flame, CheckCircle2, Circle, Target, Trophy, Clock, Zap, Map as MapIcon, Skull, Bike, Building2, BrainCircuit, Copy, FileText, Check, Swords } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import RainEffect from './RainEffect';
 
 function cn(...inputs) {
   return twMerge(clsx(inputs));
@@ -258,8 +259,77 @@ ${checklist}
 
   const progressPercentage = (xp / XP_PER_LEVEL) * 100;
 
+  // Parallax refs
+  const distantRef = useRef(null);
+  const midgroundRef = useRef(null);
+  const foregroundRef = useRef(null);
+
+  const handleScroll = useCallback(() => {
+    const scrollY = window.scrollY;
+    if (distantRef.current) distantRef.current.style.transform = `translateY(${scrollY * 0.05}px)`;
+    if (midgroundRef.current) midgroundRef.current.style.transform = `translateY(${scrollY * 0.2}px)`;
+    if (foregroundRef.current) foregroundRef.current.style.transform = `translateY(${scrollY * 0.4}px)`;
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [handleScroll]);
+
   return (
-    <div className="min-h-screen p-4 md:p-8 flex flex-col items-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-midnight-blue via-midnight-blue to-black">
+    <div className="min-h-screen relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-midnight-blue via-midnight-blue to-black">
+
+      {/* Parallax Layer 1 — Distant Tokyo skyline (slowest) */}
+      <div
+        ref={distantRef}
+        className="fixed w-full z-0 pointer-events-none opacity-40 will-change-transform"
+        style={{
+          backgroundImage: 'url(/tokyo_distant.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center bottom',
+          top: '-30vh',
+          left: 0,
+          right: 0,
+          height: '180vh',
+        }}
+      />
+
+      {/* Parallax Layer 2 — Midground cyberpunk skyscrapers */}
+      <div
+        ref={midgroundRef}
+        className="fixed w-full z-0 pointer-events-none opacity-25 will-change-transform"
+        style={{
+          backgroundImage: 'url(/tokyo_midground.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center bottom',
+          top: '-30vh',
+          left: 0,
+          right: 0,
+          height: '180vh',
+        }}
+      />
+
+      {/* Parallax Layer 3 — Foreground neon buildings (closest, slightly blurry) */}
+      <div
+        ref={foregroundRef}
+        className="fixed w-full z-0 pointer-events-none opacity-15 will-change-transform"
+        style={{
+          backgroundImage: 'url(/tokyo_foreground.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center bottom',
+          top: '-30vh',
+          left: 0,
+          right: 0,
+          height: '180vh',
+          filter: 'blur(1.5px)',
+        }}
+      />
+
+      {/* Rain Particle Effect */}
+      <RainEffect />
+
+      {/* Main Content Container */}
+      <div className="relative z-10 p-4 md:p-8 flex flex-col items-center">
       {/* Header / Hero Stats */}
       <motion.header 
         initial={{ y: 50, opacity: 0 }}
@@ -396,7 +466,7 @@ ${checklist}
       {/* Gatekeeper Raid Arena */}
       <motion.section 
         initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1, x: isShaking ? [-5, 5, -5, 5, 0] : 0, y: isShaking ? [5, -5, 5, -5, 0] : 0 }}
+        animate={{ opacity: 1, x: isShaking ? [-5, 5, -5, 5, 0] : 0, y: isShaking ? [5, -5, 5, -5, 0] : 0 }}
         transition={{ duration: 0.5, delay: 0.6 }}
         className="w-full max-w-4xl panel-cyber p-6 mb-12 relative overflow-hidden"
       >
@@ -714,6 +784,7 @@ ${checklist}
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </div>
   );
 }
