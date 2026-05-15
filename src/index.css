@@ -1,93 +1,74 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight-blue: #0B0E14;
-  --color-neon-pink: #FF00E6;
-  --color-electric-cyan: #00F0FF;
-  --font-orbitron: 'Orbitron', sans-serif;
-  --font-rajdhani: 'Rajdhani', sans-serif;
+  --color-sakura-bg: #FFF9F0;
+  --color-sakura-pink: #FFB7C5;
+  --color-sakura-indigo: #4B0082;
+  --color-sakura-text: #333333;
+  --font-playfair: 'Playfair Display', serif;
+  --font-lato: 'Lato', sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-midnight-blue text-gray-200 font-rajdhani antialiased selection:bg-neon-pink selection:text-white;
+    @apply bg-sakura-bg text-sakura-text font-lato antialiased selection:bg-sakura-pink selection:text-white;
   }
 }
 
-.glitch-text {
-  position: relative;
-  color: white;
-  text-shadow: 0.05em 0 0 rgba(255, 0, 230, 0.75),
-    -0.025em -0.05em 0 rgba(0, 240, 255, 0.75),
-    0.025em 0.05em 0 rgba(255, 0, 230, 0.75);
-  animation: glitch 500ms infinite;
+.panel-zen {
+  @apply bg-white/60 border border-sakura-pink/30 shadow-[0_4px_20px_rgba(255,183,197,0.15)] backdrop-blur-md rounded-xl transition-all duration-300;
 }
 
-@keyframes glitch {
-  0% {
-    text-shadow: 0.05em 0 0 rgba(255, 0, 230, 0.75),
-      -0.05em -0.025em 0 rgba(0, 240, 255, 0.75),
-      -0.025em 0.05em 0 rgba(255, 0, 230, 0.75);
-  }
-  14% {
-    text-shadow: 0.05em 0 0 rgba(255, 0, 230, 0.75),
-      -0.05em -0.025em 0 rgba(0, 240, 255, 0.75),
-      -0.025em 0.05em 0 rgba(255, 0, 230, 0.75);
-  }
-  15% {
-    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 230, 0.75),
-      0.025em 0.025em 0 rgba(0, 240, 255, 0.75),
-      -0.05em -0.05em 0 rgba(255, 0, 230, 0.75);
-  }
-  49% {
-    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 230, 0.75),
-      0.025em 0.025em 0 rgba(0, 240, 255, 0.75),
-      -0.05em -0.05em 0 rgba(255, 0, 230, 0.75);
-  }
-  50% {
-    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 230, 0.75),
-      0.05em 0 0 rgba(0, 240, 255, 0.75), 0 -0.05em 0 rgba(255, 0, 230, 0.75);
-  }
-  99% {
-    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 230, 0.75),
-      0.05em 0 0 rgba(0, 240, 255, 0.75), 0 -0.05em 0 rgba(255, 0, 230, 0.75);
-  }
-  100% {
-    text-shadow: -0.025em 0 0 rgba(255, 0, 230, 0.75),
-      -0.025em -0.025em 0 rgba(0, 240, 255, 0.75),
-      -0.025em -0.05em 0 rgba(255, 0, 230, 0.75);
-  }
-}
-
-.panel-cyber {
-  @apply bg-midnight-blue/40 border border-electric-cyan shadow-[0_0_10px_rgba(0,240,255,0.3)] backdrop-blur-md rounded-xl transition-all duration-300;
-}
-
-.panel-cyber:hover {
-  @apply border-electric-cyan shadow-[0_0_20px_rgba(0,240,255,0.6)];
+.panel-zen:hover {
+  @apply border-sakura-pink/80 shadow-[0_8px_30px_rgba(255,183,197,0.3)];
 }
 
 .progress-bar-glow {
-  box-shadow: 0 0 10px var(--color-neon-pink), 0 0 20px var(--color-neon-pink);
+  box-shadow: 0 0 10px var(--color-sakura-pink);
 }
 
-.button-cyber {
-  @apply relative overflow-hidden bg-transparent border border-electric-cyan text-electric-cyan font-bold py-2 px-4 rounded transition-all duration-300 uppercase tracking-wider;
+.button-zen {
+  @apply relative overflow-hidden bg-white border border-sakura-indigo text-sakura-indigo font-bold py-2 px-4 rounded transition-all duration-300 tracking-wider;
 }
 
-.button-cyber:hover {
-  @apply bg-electric-cyan/10 shadow-[0_0_15px_rgba(0,240,255,0.5)];
+.button-zen:hover {
+  @apply bg-sakura-indigo text-white shadow-[0_4px_15px_rgba(75,0,130,0.2)];
 }
 
-.button-cyber:active {
+.button-zen:active {
   @apply scale-95;
 }
 
-.button-cyber::before {
-  content: '';
-  @apply absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-electric-cyan/20 to-transparent transition-all duration-500 transform skew-x-[-20deg];
+/* ── Falling Sakura Petals ────────────────────────────── */
+.sakura-petal {
+  position: absolute;
+  top: -12px;
+  background: radial-gradient(ellipse at 30% 30%, #ffc8d6, #FFB7C5 60%, #f9a0b4);
+  border-radius: 50% 0 50% 50%;
+  pointer-events: none;
+  animation:
+    petalFall var(--fall-duration, 10s) linear infinite,
+    petalSway var(--sway-duration, 4s) ease-in-out infinite alternate,
+    petalSpin var(--fall-duration, 10s) linear infinite;
+  will-change: transform;
 }
 
-.button-cyber:hover::before {
-  @apply left-[100%];
+@keyframes petalFall {
+  0%   { top: -5%;  opacity: 0; }
+  5%   { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 105%; opacity: 0; }
+}
+
+@keyframes petalSway {
+  0%   { transform: translateX(0)   rotate(0deg); }
+  25%  { transform: translateX(25px)  rotate(15deg); }
+  50%  { transform: translateX(-15px) rotate(-10deg); }
+  75%  { transform: translateX(20px)  rotate(20deg); }
+  100% { transform: translateX(-10px) rotate(-5deg); }
+}
+
+@keyframes petalSpin {
+  0%   { rotate: 0deg; }
+  100% { rotate: 360deg; }
 }
